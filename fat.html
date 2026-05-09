@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>月半食客線上點餐系統</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="fat.css">
+</head>
+<body>
+
+    <!-- 店家標頭 -->
+    <header class="header">
+        <div class="header-deco"></div>
+        <h1 class="brand">月半<span>食客</span></h1>
+        <p class="tagline">滷 肉 飯</p>
+        <p class="info">宜蘭市中山路三段239號 ｜ TEL：03-9330411</p>
+        <p class="info">營業時間：早上10:30～晚上19:00（星期一公休）</p>
+        <div class="header-deco"></div>
+    </header>
+
+    <!-- 用餐方式 & 桌號 -->
+    <section class="order-config">
+        <div class="config-row">
+            <div class="type-switch">
+                <button class="type-btn active" data-type="dine-in" onclick="setOrderType('dine-in')">內用</button>
+                <button class="type-btn" data-type="takeout" onclick="setOrderType('takeout')">外帶</button>
+            </div>
+            <div id="tableWrap" class="table-wrap">
+                <label for="tableNum">桌號</label>
+                <input type="number" id="tableNum" min="1" max="50" placeholder="--">
+            </div>
+        </div>
+        <p id="takeoutTip" class="takeout-tip" hidden>※ 外帶紙碗每個加收 $2 ｜ 宜蘭市滿 $300 即可外送</p>
+    </section>
+
+    <!-- 分類頁籤 -->
+    <nav class="tabs" id="tabNav">
+        <button class="tab active" data-cat="rice" onclick="switchTab('rice')">飯類</button>
+        <button class="tab" data-cat="noodle" onclick="switchTab('noodle')">麵類</button>
+        <button class="tab" data-cat="soup" onclick="switchTab('soup')">湯類</button>
+        <button class="tab" data-cat="side" onclick="switchTab('side')">小菜類</button>
+    </nav>
+    
+    <!-- 菜單區域 -->
+    <main id="menuGrid" class="menu-grid"></main>
+
+    <!-- 底部購物車列 -->
+    <div id="cartBar" class="cart-bar" onclick="openCart()">
+        <div class="cart-bar-left">
+            <span class="cart-bar-badge" id="cartCount">0</span>
+            <span>項商品</span>
+        </div>
+        <span class="cart-bar-total" id="cartBarTotal">$0</span>
+        <span class="cart-bar-btn">查看購物車 ›</span>
+    </div>
+
+    <!-- 購物車遮罩 & 面板 -->
+    <div id="cartOverlay" class="overlay" onclick="closeCart()"></div>
+    <div id="cartPanel" class="cart-panel">
+        <div class="panel-header">
+            <h2>購物車</h2>
+            <button onclick="closeCart()" class="x-btn">&times;</button>
+        </div>
+        <div id="cartBody" class="panel-body">
+            <p class="empty" id="cartEmpty">尚未加入任何品項</p>
+        </div>
+        <div class="panel-footer">
+            <button class="link-btn" onclick="clearCart()">清空購物車</button>
+            <div class="footer-total">
+                <span>總計</span>
+                <strong id="cartTotal">$0</strong>
+            </div>
+            <button id="orderBtn" class="order-btn" onclick="showConfirm()" disabled>送出訂單</button>
+        </div>
+    </div>
+
+    <!-- 確認訂單彈窗 -->
+    <div id="confirmOverlay" class="overlay" onclick="closeConfirm()"></div>
+    <div id="confirmModal" class="modal">
+        <h2 class="modal-title">確認訂單</h2>
+        <div id="confirmContent" class="modal-content"></div>
+        <div class="modal-buttons">
+            <button class="btn-ghost" onclick="closeConfirm()">返回修改</button>
+            <button class="btn-solid" onclick="sendOrder()">確認送出</button>
+        </div>
+    </div>
+
+    <!-- 成功彈窗 -->
+    <div id="successOverlay" class="overlay" onclick="closeSuccess()"></div>
+    <div id="successModal" class="modal modal-center">
+        <div class="check-mark">✓</div>
+        <h2>訂單已送出</h2>
+        <p id="successMsg"></p>
+        <button class="btn-solid wide" onclick="closeSuccess()">確定</button>
+    </div>
+
+    <!-- 不知道吃什麼轉盤 -->
+    <button id="wheelBtn" class="wheel-float-btn" onclick="openWheel()">不知道<br>吃什麼？</button>
+
+    <div id="wheelOverlay" class="overlay" onclick="closeWheel()"></div>
+    <div id="wheelModal" class="modal wheel-modal">
+        <div class="panel-header">
+            <h2>不知道吃什麼？轉一下！</h2>
+            <button onclick="closeWheel()" class="x-btn">&times;</button>
+        </div>
+        <div class="wheel-body">
+            <div class="wheel-stage">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="380" height="380"></canvas>
+            </div>
+            <button id="spinBtn" class="btn-solid wheel-spin-btn" onclick="spinWheel()">轉！</button>
+        </div>
+        <div id="wheelResult" class="wheel-result" hidden>
+            <p>今天就吃</p>
+            <strong id="wheelResultText"></strong>
+            <p class="wheel-result-sub">命運已經決定了！</p>
+        </div>
+    </div>
+
+    <script src="fat.js"></script>
+</body>
+</html>
